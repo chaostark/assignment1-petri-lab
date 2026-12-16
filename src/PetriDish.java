@@ -118,7 +118,8 @@ public class PetriDish {
         return removed;
     }
     public void printReport() {
-        System.out.println("--- " + label + " | tick " + tickNumber + " | " + countAlive() + " alive / " + count + " in dish (capacity " + slots.length + ") ---");
+        System.out.println("----------------------------------------");
+        System.out.println(label + " | tick " + tickNumber + " | " + countAlive() + " alive / " + count + " in dish (capacity " + slots.length + ")");
         for (int i = 0; i < count; i++) {
             System.out.println("  " + slots[i]);
         }
