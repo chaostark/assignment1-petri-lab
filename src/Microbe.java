@@ -53,6 +53,7 @@ public class Microbe {
     public boolean isAlive() {
         return alive;
     }
+
     public boolean setName(String name) {
         if(name == null || name.isBlank()) {
             return false;
@@ -68,5 +69,55 @@ public class Microbe {
         } else {
             return false;
         }
+    }
+
+    public boolean eat(int food) {
+        if(alive == false || food <= 0) {
+            return false;
+        } else {
+            if(food > (100 - energy)) {
+                energy = 100;
+            } else {
+                energy = energy + food;
+            }
+            return true;
+        }
+    }
+    public int metabolism() {
+        return (int) Math.ceil(size * 3);
+    }
+    public void live() {
+        if(alive == true) {
+            energy = energy - metabolism();
+            if(energy <= 0) {
+                energy = 0;
+                alive = false;
+            }
+        }
+    }
+    public boolean canDivide() {
+        if(alive == true && energy >= 80) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    public Microbe divide() {
+        if(canDivide() == false)  {
+            return null;
+        } else {
+            energy = energy / 2;
+            Microbe daughter = new Microbe(
+                    name + "-g" + (generation + 1),
+                    species,
+                    energy,
+                    size
+            );
+            daughter.generation = generation + 1;
+            return daughter;
+        }
+    }
+    public String toString() {
+        return name + ", " + species + ", " + generation + ", " + energy + ", " + size + ", " + (alive ? "alive" : "dead");
     }
 }
