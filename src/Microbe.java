@@ -53,4 +53,20 @@ public class Microbe {
     public boolean isAlive() {
         return alive;
     }
+    public boolean setName(String name) {
+        if(name == null || name.isBlank()) {
+            return false;
+        } else {
+            this.name = name;
+            return true;
+        }
+    }
+    public boolean setSize(double size) {
+        if(size >= 0.5 && size <= 10.0) {
+            this.size = size;
+            return true;
+        } else {
+            return false;
+        }
+    }
 }
