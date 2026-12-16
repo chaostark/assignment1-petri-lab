@@ -102,5 +102,28 @@ public class PetriDish {
         }
         return (double) sum / nums;
     }
-
+    public int removeDead() {
+        int j = 0;
+        for (int i = 0; i < count; i++) {
+            if (slots[i].isAlive()) {
+                slots[j] = slots[i];
+                j++;
+            }
+        }
+        int removed = count - j;
+        for (int k = j; k < count; k++) {
+            slots[k] = null;
+        }
+        count = j;
+        return removed;
+    }
+    public void printReport() {
+        System.out.println("--- " + label + " | tick " + tickNumber + " | " + countAlive() + " alive / " + count + " in dish (capacity " + slots.length + ") ---");
+        for (int i = 0; i < count; i++) {
+            System.out.println("  " + slots[i]);
+        }
+    }
+    public String toString() {
+        return label + ": " + count + "/" + slots.length + " microbes, " + countAlive() + " alive, avg energy " + String.format("%.1f", averageEnergy());
+    }
 }
